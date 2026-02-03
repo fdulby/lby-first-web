@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desert Eco-Village | Physics Module</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sand: {
+                50: '#fdfbf7',
+                100: '#fbf7ef',
+                200: '#f5ead6',
+                300: '#edd6b2',
+                400: '#e2b984',
+                500: '#d99d5b',
+                600: '#cd8342',
+                700: '#ab6535',
+                800: '#8b5231',
+                900: '#71442b',
+              },
+              slate: {
+                850: '#1e293b',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              serif: ['Merriweather', 'serif'],
+              mono: ['Fira Code', 'monospace'],
+            },
+            animation: {
+              'desert-drift': 'desertShift 20s ease infinite',
+              'heat-haze': 'heatHaze 2s infinite linear',
+            },
+            keyframes: {
+              desertShift: {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+            }
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        /* Animated Desert Gradient Background */
+        background: linear-gradient(-45deg, #fdfbf7, #f5ead6, #faeace, #fff8f0);
+        background-size: 400% 400%;
+        animation: desertShift 20s ease infinite;
+        color: #1e293b;
+      }
+
+      @keyframes desertShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(241, 241, 241, 0.5); 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d99d5b; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #cd8342; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
